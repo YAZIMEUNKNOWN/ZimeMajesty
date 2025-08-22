@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Portofolio — ZimeMajesty</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="scary">💀</div>
+
+<nav>
+  <a href="#hero">Home</a>
+  <a href="#about">Tentang</a>
+  <a href="#links">Kepoin</a>
+</nav>
+
+<div class="hero" id="hero">
+  <img src="https://files.catbox.moe/febt37.jpg" alt="Foto Profil">
+  <h1>ZimeMajesty</h1>
+  <p><strong>Asal:</strong> Sumbar Pride</p>
+  <p><strong>Hobi:</strong> Anonim</p>
+
+  <div class="audio-circle">
+    <button id="playBtn">▶️</button>
+    <audio id="audio" src="https://files.catbox.moe/m2pbkl.mp3"></audio>
+  </div>
+</div>
+
+<section id="about">
+  <h2>Tentang Saya</h2>
+  <p>Saya adalah anak biasa saja yang tertarik pada hal baru, terutama teknologi. Senang belajar hal-hal baru dan mengeksplorasi ide kreatif. Terima kasih sudah mampir ke halaman perkenalan ini ✨</p>
+</section>
+
+<section id="links">
+  <h2>Temukan Saya</h2>
+  <div class="links">
+    <a href="https://t.me/yaeetim">✦ Telegram</a>
+    <a href="https://www.instagram.com/oemji_zime?igsh=bGprZXU2eHJnNnh0">✦ Instagram</a>
+    <a href="#" id="showImageBtn">✦ Beli Kopi(Support)</a>
+  </div>
+
+  <div id="kopiPreview">
+    <img id="kopiImg" src="" alt="Beli Kopi">
+    <br>
+    <a id="downloadKopi" href="#" download class="download-btn">⬇️ Download Foto</a>
+  </div>
+</section>
+
+<footer>
+  © 2025 • ZimeMajesty
+</footer>
+
+<script>
+  // Audio
+  const audio = document.getElementById('audio');
+  const playBtn = document.getElementById('playBtn');
+  playBtn.addEventListener('click', ()=>{
+    if(audio.paused){ audio.play(); playBtn.textContent='⏸️'; }
+    else { audio.pause(); playBtn.textContent='▶️'; }
+  });
+  audio.addEventListener('ended', ()=>{ playBtn.textContent='▶️'; });
+
+  // Tombol Beli Kopi
+  const showBtn = document.getElementById('showImageBtn');
+  const kopiPreview = document.getElementById('kopiPreview');
+  const kopiImg = document.getElementById('kopiImg');
+  const downloadKopi = document.getElementById('downloadKopi');
+  showBtn.addEventListener('click',(e)=>{
+    e.preventDefault();
+    const imgUrl="https://files.catbox.moe/88bln7.png";
+    kopiImg.src=imgUrl;
+    downloadKopi.href=imgUrl;
+    kopiPreview.style.display="block";
+    kopiImg.scrollIntoView({behavior:"smooth", block:"center"});
+  });
+</script>
+</body>
+</html>
